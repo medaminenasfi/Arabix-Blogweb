@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
 import { Noto_Sans_Arabic } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { siteConfig } from "@/lib/site"
 import "./globals.css"
 
 const notoSansArabic = Noto_Sans_Arabic({
@@ -12,20 +12,49 @@ const notoSansArabic = Noto_Sans_Arabic({
 })
 
 export const metadata: Metadata = {
-  title: "مدوّنة المعرفة | محتوى عربي هادف",
-  description: "مدوّنة عربية عصرية للمحتوى الهادف في مجالات التقنية وتطوير الذات والأعمال",
+  metadataBase: new URL(siteConfig.url),
+  title: {
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
+  },
+  description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [...siteConfig.keywords],
+  authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
+  creator: siteConfig.author.name,
+  publisher: siteConfig.author.name,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "مدوّنة المعرفة | محتوى عربي هادف",
-    description: "مدوّنة عربية عصرية للمحتوى الهادف في مجالات التقنية وتطوير الذات والأعمال",
-    locale: "ar_SA",
     type: "website",
+    locale: siteConfig.locale,
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [{ url: siteConfig.ogImage, width: 1024, height: 1024, alt: siteConfig.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
+    description: siteConfig.description,
+    images: [siteConfig.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  formatDetection: {
+    telephone: false,
+    email: false,
   },
 }
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0f766e",
+  themeColor: siteConfig.themeColor,
 }
 
 export default function RootLayout({
@@ -43,7 +72,6 @@ export default function RootLayout({
           تخطَّ إلى المحتوى
         </a>
         {children}
-        <Analytics />
       </body>
     </html>
   )

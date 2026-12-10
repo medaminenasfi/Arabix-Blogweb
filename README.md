@@ -92,6 +92,8 @@ npm test
 
 ## Customisation
 
+- **Site URL, title, description, author**: edit `lib/site.ts`. It feeds the page metadata, Open Graph/Twitter cards, `sitemap.xml`, `robots.txt` and the web manifest.
+
 - **Content**: article and category data live at the top of `components/latest-articles.tsx` and `components/categories.tsx`.
 - **Colours**: change the CSS variables in `app/globals.css` (`--primary`, `--accent`, …).
 - **Newsletter**: `handleSubmit` in `components/newsletter.tsx` simulates a request. Replace it with your real email-service API.
