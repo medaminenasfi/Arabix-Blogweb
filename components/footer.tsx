@@ -163,6 +163,23 @@ export function Footer() {
             </Link>
           </div>
         </div>
+
+        {/* Author credit (English, so it is isolated as LTR inside the RTL page) */}
+        <div className="mt-6 flex justify-center">
+          <a
+            href="https://mohamedamine-dev.onrender.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            dir="ltr"
+            aria-label="Designed & built by MA.dev (opens in a new tab)"
+            className="group inline-flex items-center gap-2 rounded-full border border-background/10 bg-background/5 px-4 py-1.5 text-xs text-background/60 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-background/10 hover:text-background/80 sm:text-sm"
+          >
+            <span>Designed &amp; built by</span>
+            <span className="font-bold tracking-wide text-gradient transition-transform duration-300 group-hover:scale-110">
+              MA.dev
+            </span>
+          </a>
+        </div>
       </div>
 
       {/* Back-to-top button with scroll progress ring */}

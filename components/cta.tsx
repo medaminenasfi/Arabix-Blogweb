@@ -12,6 +12,20 @@ const stats = [
   { icon: Star, value: 98, suffix: "٪", label: "نسبة رضا القرّاء" },
 ]
 
+/*
+ * Dot positions on the orbit ring, precomputed and rounded to fixed strings.
+ * Raw Math.cos/sin floats serialise differently on the server and client,
+ * which caused a hydration mismatch.
+ */
+const orbitDots = [0, 60, 120, 180, 240, 300].map((deg) => {
+  const rad = (deg * Math.PI) / 180
+  return {
+    key: deg,
+    left: `${(50 + 50 * Math.cos(rad)).toFixed(3)}%`,
+    top: `${(50 + 50 * Math.sin(rad)).toFixed(3)}%`,
+  }
+})
+
 export function CTA() {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden bg-background py-20 md:py-28">
@@ -82,19 +96,13 @@ export function CTA() {
                 <div aria-hidden="true" className="relative mx-auto size-80 xl:size-96">
                   <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" />
                   <div className="absolute inset-8 rounded-full border-2 border-primary/30 animate-spin-reverse">
-                    {[0, 60, 120, 180, 240, 300].map((deg) => {
-                      const rad = (deg * Math.PI) / 180
-                      return (
-                        <span
-                          key={deg}
-                          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px] shadow-primary/60"
-                          style={{
-                            left: `${50 + 50 * Math.cos(rad)}%`,
-                            top: `${50 + 50 * Math.sin(rad)}%`,
-                          }}
-                        />
-                      )
-                    })}
+                    {orbitDots.map((dot) => (
+                      <span
+                        key={dot.key}
+                        className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px] shadow-primary/60"
+                        style={{ left: dot.left, top: dot.top }}
+                      />
+                    ))}
                   </div>
                   <div className="absolute inset-12 rounded-full bg-primary/10 animate-pulse" />
                   <div className="absolute inset-16 rounded-full bg-primary/20 animate-pulse" style={{ animationDelay: "0.5s" }} />

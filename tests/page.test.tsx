@@ -54,3 +54,15 @@ describe("Arabic copy", () => {
     expect(clone.textContent).not.toMatch(/[0-9]/)
   })
 })
+
+describe("Footer credit", () => {
+  it("shows the author credit left-to-right, linking to the portfolio in a new tab", () => {
+    render(<HomePage />)
+    const credit = screen.getByText("MA.dev").closest("a")!
+    expect(credit).toHaveTextContent(/Designed & built by\s*MA\.dev/)
+    expect(credit).toHaveAttribute("dir", "ltr")
+    expect(credit).toHaveAttribute("href", "https://mohamedamine-dev.onrender.com")
+    expect(credit).toHaveAttribute("target", "_blank")
+    expect(credit).toHaveAttribute("rel", "noopener noreferrer")
+  })
+})
