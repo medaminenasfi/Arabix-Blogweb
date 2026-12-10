@@ -6,7 +6,7 @@
     "build": "next build",
     "dev": "next dev",
     "lint": "eslint .",
-    "start": "next start",
+    "start": "npx --yes serve@14 out",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit"

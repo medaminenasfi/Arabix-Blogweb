@@ -47,8 +47,8 @@ npm run dev        # start the dev server → http://localhost:3000
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
-| `npm run build` | Production build (type errors now fail the build) |
-| `npm start` | Serve the production build |
+| `npm run build` | Static production build to `out/` (type errors fail the build) |
+| `npm start` | Preview the built `out/` folder locally |
 | `npm test` | Run the test suite once (Vitest + Testing Library) |
 | `npm run test:watch` | Run the tests in watch mode |
 | `npm run typecheck` | Run the TypeScript type checker |
@@ -105,12 +105,21 @@ Links already point to these routes, which currently show the 404 page:
 - `/category/[slug]`: category listings
 - `/privacy`, `/terms`: legal pages
 
-## Deployment
+## Deployment (Render Static Site)
 
-Deploy to [Vercel](https://vercel.com) or any Node.js host:
+The site is exported as static HTML (`output: "export"` in `next.config.mjs`), so it can be hosted for free as a **Render Static Site**.
 
-```bash
-npm run build && npm start
-```
+1. Push this repository to GitHub.
+2. In the [Render dashboard](https://dashboard.render.com), choose **New → Static Site** and connect the repository.
+3. Use these settings:
 
-`@vercel/analytics` is included. Its script only loads when the site is deployed on Vercel.
+| Setting | Value |
+| --- | --- |
+| Branch | `main` |
+| Root Directory | *(leave empty)* |
+| Build Command | `npm ci && npm run build` |
+| Publish Directory | `out` |
+
+4. Click **Create Static Site**. Every push to `main` redeploys automatically.
+
+The Node version comes from `.node-version` (22).
