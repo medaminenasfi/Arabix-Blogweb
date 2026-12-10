@@ -1,175 +1,143 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
 import { ArrowLeft, BookOpen, Users, Star, Zap } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { useCountUp, useScrollAnimation } from "@/hooks/use-scroll-animation"
+import { toArabicDigits } from "@/lib/format"
 import { AnimatedSection } from "./animated-section"
-import { useEffect, useState } from "react"
 
 const stats = [
-  { icon: BookOpen, value: 130, label: "مقال منشور", suffix: "+" },
-  { icon: Users, value: 10, label: "ألف قارئ", suffix: "+" },
-  { icon: Star, value: 98, label: "% رضا القراء", suffix: "" },
+  { icon: BookOpen, value: 130, suffix: "+", label: "مقالاً منشوراً" },
+  { icon: Users, value: 10, suffix: "+", label: "آلاف قارئ" },
+  { icon: Star, value: 98, suffix: "٪", label: "نسبة رضا القرّاء" },
 ]
 
 export function CTA() {
   return (
-    <section className="py-24 bg-background relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-50">
-        <div className="absolute top-1/4 right-0 w-72 h-72 bg-primary/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 left-0 w-96 h-96 bg-accent/10 rounded-full blur-3xl" />
+    <section aria-labelledby="cta-title" className="relative overflow-hidden bg-background py-20 md:py-28">
+      <div aria-hidden="true" className="absolute inset-0 opacity-60">
+        <div className="absolute top-1/4 right-0 size-72 rounded-full bg-primary/10 blur-3xl animate-glow" />
+        <div className="absolute bottom-1/4 left-0 size-96 rounded-full bg-accent/10 blur-3xl animate-glow" style={{ animationDelay: "2s" }} />
       </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <div className="bg-card border border-border rounded-3xl p-8 md:p-16 overflow-hidden relative shadow-2xl shadow-primary/5">
-          {/* Animated Background Shapes */}
-          <div className="absolute inset-0 overflow-hidden">
-            <div className="absolute top-0 left-0 w-40 h-40 bg-primary/10 rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulse" />
-            <div className="absolute bottom-0 right-0 w-60 h-60 bg-primary/5 rounded-full translate-x-1/3 translate-y-1/3 animate-pulse" style={{ animationDelay: "1s" }} />
-            <div className="absolute top-1/2 left-1/3 w-20 h-20 bg-accent/10 rounded-full animate-float" />
-          </div>
-
-          <div className="relative z-10 grid md:grid-cols-2 gap-12 items-center">
-            {/* Content */}
-            <div>
-              <AnimatedSection animation="fade-right">
-                <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium mb-6">
-                  <Zap className="w-4 h-4" />
-                  انضم إلينا اليوم
-                </div>
-              </AnimatedSection>
-
-              <AnimatedSection animation="fade-right" delay={100}>
-                <h2 className="text-3xl md:text-5xl font-bold mb-6 text-card-foreground leading-tight">
-                  انضم إلى مجتمع
-                  <span className="text-primary"> المعرفة</span>
-                </h2>
-              </AnimatedSection>
-
-              <AnimatedSection animation="fade-right" delay={200}>
-                <p className="text-muted-foreground mb-8 text-lg leading-relaxed">
-                  كن جزءاً من مجتمع يضم آلاف القراء العرب الشغوفين بالتعلم والتطور المستمر
-                </p>
-              </AnimatedSection>
-              
-              {/* Stats */}
-              <AnimatedSection animation="fade-right" delay={300}>
-                <div className="grid grid-cols-3 gap-6 mb-10">
-                  {stats.map((stat, index) => (
-                    <StatCounter key={stat.label} stat={stat} delay={index * 200} />
-                  ))}
-                </div>
-              </AnimatedSection>
-
-              <AnimatedSection animation="fade-right" delay={400}>
-                <div className="flex flex-wrap gap-4">
-                  <Button 
-                    size="lg" 
-                    className="gap-2 group relative overflow-hidden shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300"
-                  >
-                    <span className="relative z-10">ابدأ رحلتك الآن</span>
-                    <ArrowLeft className="w-4 h-4 relative z-10 transition-transform group-hover:-translate-x-2" />
-                    <div className="absolute inset-0 bg-gradient-to-l from-transparent via-primary-foreground/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
-                  </Button>
-                  <Button 
-                    size="lg" 
-                    variant="outline"
-                    className="bg-transparent hover:bg-muted transition-all duration-300"
-                  >
-                    تصفح المقالات
-                  </Button>
-                </div>
-              </AnimatedSection>
+      <div className="container relative mx-auto px-4 sm:px-6">
+        <AnimatedSection animation="zoom-in" duration={900}>
+          <div className="relative overflow-hidden rounded-[2rem] border border-border bg-card p-6 shadow-2xl shadow-primary/5 sm:p-10 md:p-14 lg:p-16">
+            <div aria-hidden="true" className="absolute inset-0 overflow-hidden">
+              <div className="absolute top-0 left-0 size-40 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/10 animate-pulse" />
+              <div className="absolute right-0 bottom-0 size-60 translate-x-1/3 translate-y-1/3 rounded-full bg-primary/5 animate-pulse" style={{ animationDelay: "1s" }} />
+              <div className="absolute inset-0 bg-dots opacity-40 [mask-image:linear-gradient(to_left,black,transparent_60%)]" />
             </div>
 
-            {/* Visual Animation */}
-            <AnimatedSection animation="zoom-in" delay={200} className="hidden md:block">
-              <div className="relative flex items-center justify-center">
-                {/* Animated Circles */}
-                <div className="relative w-80 h-80">
-                  {/* Outer Ring */}
-                  <div className="absolute inset-0 border-2 border-dashed border-primary/20 rounded-full animate-spin-slow" />
-                  
-                  {/* Middle Ring with Dots */}
-                  <div className="absolute inset-8 border-2 border-primary/30 rounded-full animate-spin-reverse">
-                    {[...Array(6)].map((_, i) => (
-                      <div
-                        key={i}
-                        className="absolute w-3 h-3 bg-primary rounded-full"
-                        style={{
-                          top: "50%",
-                          left: "50%",
-                          transform: `rotate(${i * 60}deg) translateX(120px) translateY(-50%)`
-                        }}
-                      />
-                    ))}
+            <div className="relative grid items-center gap-12 lg:grid-cols-2">
+              <div>
+                <AnimatedSection animation="fade-start">
+                  <div className="mb-6 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
+                    <Zap className="size-4" aria-hidden="true" />
+                    انضمّ إلينا اليوم
                   </div>
+                </AnimatedSection>
 
-                  {/* Pulsing Circles */}
-                  <div className="absolute inset-12 bg-primary/10 rounded-full animate-pulse" />
-                  <div className="absolute inset-16 bg-primary/20 rounded-full animate-pulse" style={{ animationDelay: "0.5s" }} />
-                  <div className="absolute inset-20 bg-primary/30 rounded-full animate-pulse" style={{ animationDelay: "1s" }} />
-                  
-                  {/* Center Icon */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-24 h-24 bg-primary rounded-2xl flex items-center justify-center shadow-2xl shadow-primary/50 animate-float">
-                      <BookOpen className="w-12 h-12 text-primary-foreground" />
+                <AnimatedSection animation="fade-start" delay={100}>
+                  <h2 id="cta-title" className="mb-6 text-3xl font-bold text-card-foreground sm:text-4xl md:text-5xl">
+                    انضمّ إلى مجتمع <span className="text-gradient">المعرفة</span>
+                  </h2>
+                </AnimatedSection>
+
+                <AnimatedSection animation="fade-start" delay={200}>
+                  <p className="mb-8 text-base leading-loose text-muted-foreground sm:text-lg">
+                    كن جزءاً من مجتمع يضمّ آلاف القرّاء العرب الشغوفين بالتعلّم والتطوّر المستمر.
+                  </p>
+                </AnimatedSection>
+
+                <AnimatedSection animation="fade-start" delay={300}>
+                  <dl className="mb-10 grid grid-cols-3 gap-2 sm:gap-6">
+                    {stats.map((stat, index) => (
+                      <StatCounter key={stat.label} stat={stat} delay={index * 200} />
+                    ))}
+                  </dl>
+                </AnimatedSection>
+
+                <AnimatedSection animation="fade-start" delay={400}>
+                  <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
+                    <Button
+                      asChild
+                      size="lg"
+                      className="shine group h-12 gap-2 rounded-full px-7 text-base shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30"
+                    >
+                      <a href="#newsletter">
+                        ابدأ رحلتك الآن
+                        <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1.5" aria-hidden="true" />
+                      </a>
+                    </Button>
+                    <Button asChild size="lg" variant="outline" className="h-12 rounded-full bg-transparent px-7 text-base hover:bg-muted">
+                      <a href="#articles">تصفّح المقالات</a>
+                    </Button>
+                  </div>
+                </AnimatedSection>
+              </div>
+
+              {/* Orbit illustration */}
+              <AnimatedSection animation="zoom-in" delay={200} className="hidden lg:block" duration={1000}>
+                <div aria-hidden="true" className="relative mx-auto size-80 xl:size-96">
+                  <div className="absolute inset-0 rounded-full border-2 border-dashed border-primary/20 animate-spin-slow" />
+                  <div className="absolute inset-8 rounded-full border-2 border-primary/30 animate-spin-reverse">
+                    {[0, 60, 120, 180, 240, 300].map((deg) => {
+                      const rad = (deg * Math.PI) / 180
+                      return (
+                        <span
+                          key={deg}
+                          className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_10px] shadow-primary/60"
+                          style={{
+                            left: `${50 + 50 * Math.cos(rad)}%`,
+                            top: `${50 + 50 * Math.sin(rad)}%`,
+                          }}
+                        />
+                      )
+                    })}
+                  </div>
+                  <div className="absolute inset-12 rounded-full bg-primary/10 animate-pulse" />
+                  <div className="absolute inset-16 rounded-full bg-primary/20 animate-pulse" style={{ animationDelay: "0.5s" }} />
+                  <div className="absolute inset-20 rounded-full bg-primary/30 animate-pulse" style={{ animationDelay: "1s" }} />
+
+                  <div className="absolute inset-0 grid place-items-center">
+                    <div className="grid size-24 place-items-center rounded-2xl bg-primary shadow-2xl shadow-primary/50 animate-float">
+                      <BookOpen className="size-12 text-primary-foreground" />
                     </div>
                   </div>
 
-                  {/* Floating Icons */}
-                  <div className="absolute top-4 right-8 w-12 h-12 bg-card border border-border rounded-xl flex items-center justify-center shadow-lg animate-float" style={{ animationDelay: "0.3s" }}>
-                    <Star className="w-6 h-6 text-primary" />
+                  <div className="absolute top-4 right-8 grid size-12 place-items-center rounded-xl border border-border bg-card shadow-lg animate-float" style={{ animationDelay: "0.3s" }}>
+                    <Star className="size-6 text-amber-500" />
                   </div>
-                  <div className="absolute bottom-8 left-4 w-12 h-12 bg-card border border-border rounded-xl flex items-center justify-center shadow-lg animate-float" style={{ animationDelay: "0.6s" }}>
-                    <Users className="w-6 h-6 text-primary" />
+                  <div className="absolute bottom-8 left-4 grid size-12 place-items-center rounded-xl border border-border bg-card shadow-lg animate-float" style={{ animationDelay: "0.6s" }}>
+                    <Users className="size-6 text-primary" />
                   </div>
                 </div>
-              </div>
-            </AnimatedSection>
+              </AnimatedSection>
+            </div>
           </div>
-        </div>
+        </AnimatedSection>
       </div>
     </section>
   )
 }
 
-function StatCounter({ stat, delay }: { stat: typeof stats[0]; delay: number }) {
-  const [count, setCount] = useState(0)
+function StatCounter({ stat, delay }: { stat: (typeof stats)[number]; delay: number }) {
+  const { ref, isInView } = useScrollAnimation<HTMLDivElement>()
+  const count = useCountUp(stat.value, isInView, 2000, delay)
   const Icon = stat.icon
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const duration = 2000
-      const steps = 60
-      const increment = stat.value / steps
-      let current = 0
-
-      const interval = setInterval(() => {
-        current += increment
-        if (current >= stat.value) {
-          setCount(stat.value)
-          clearInterval(interval)
-        } else {
-          setCount(Math.floor(current))
-        }
-      }, duration / steps)
-
-      return () => clearInterval(interval)
-    }, delay)
-
-    return () => clearTimeout(timer)
-  }, [stat.value, delay])
-
   return (
-    <div className="text-center">
-      <div className="flex items-center justify-center gap-1 text-primary mb-1">
-        <Icon className="w-5 h-5" />
-      </div>
-      <div className="text-2xl md:text-3xl font-bold text-card-foreground">
-        {stat.suffix}{count}{stat.suffix === "%" ? "%" : ""}
-      </div>
-      <div className="text-sm text-muted-foreground">{stat.label}</div>
+    <div ref={ref} className="flex flex-col items-center rounded-2xl bg-muted/50 p-3 text-center sm:p-4">
+      <Icon className="mb-2 size-5 text-primary" aria-hidden="true" />
+      <dt className="sr-only">{stat.label}</dt>
+      <dd className="text-xl font-bold tabular-nums text-card-foreground sm:text-3xl">
+        {toArabicDigits(count)}
+        <span className="text-base sm:text-xl">{stat.suffix}</span>
+      </dd>
+      <dd aria-hidden="true" className="mt-1 text-xs text-muted-foreground sm:text-sm">
+        {stat.label}
+      </dd>
     </div>
   )
 }

@@ -8,14 +8,16 @@ import { Footer } from "@/components/footer"
 
 export default function HomePage() {
   return (
-    <main className="min-h-screen">
+    <>
       <Header />
-      <Hero />
-      <LatestArticles />
-      <Categories />
-      <Newsletter />
-      <CTA />
+      <main id="main" className="min-h-screen">
+        <Hero />
+        <LatestArticles />
+        <Categories />
+        <Newsletter />
+        <CTA />
+      </main>
       <Footer />
-    </main>
+    </>
   )
 }
